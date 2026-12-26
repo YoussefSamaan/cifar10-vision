@@ -29,6 +29,22 @@ The [NumPy run](results/scratch.txt) reached 35.29%. Training loss rose from 1.7
 
 In the original class report, the best MLP with leaky ReLU reached 43.28% and the CNN reached 60.95%. Those experiments used a different training schedule. The original [Colab notebook](research/notebooks/Miniproject2_Colab.ipynb) includes the Keras and ResNet experiments.
 
+## Does handwritten backpropagation match PyTorch?
+
+I copied the NumPy weights into a PyTorch MLP and replayed every mini-batch. Both networks saw the same 10,000 training images and the same 10,000 test images. They used the training set’s global mean and standard deviation, 64 ReLU units, mean cross entropy and SGD at 0.02 with batches of 128. This isolates the implementation from the earlier Adam experiment.
+
+| Epoch | NumPy accuracy | PyTorch accuracy | Different labels | Test loss (both) |
+|---|---:|---:|---:|---:|
+| 1 | 31.98% | 31.98% | 0 | 2.0682 |
+| 2 | 33.64% | 33.64% | 0 | 1.9148 |
+| 3 | 35.29% | 35.29% | 0 | 2.0139 |
+
+Both implementations agreed on every predicted label at each checkpoint. Accuracy rose in epoch three while cross entropy worsened. A model can get more labels right yet assign very low probabilities to some correct classes, which carries a large loss.
+
+The script also checks first-batch gradients against autograd and repeats the run in double precision. The float64 runs agreed with each other, though epoch two differed from float32. This is one shared initialization and batch order, so it checks implementation agreement rather than generalization across seeds.
+
+[Comparison code](compare.py) · [Both precision runs](results/comparison.csv)
+
 ## Reproduce with Python 3.12
 
 Run from the project root on macOS or Linux.
@@ -40,6 +56,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 curl -fL https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz -o cifar.tar.gz
 python scratch.py cifar.tar.gz
+python compare.py cifar.tar.gz
 python analyze.py cifar.tar.gz
 ```
 
