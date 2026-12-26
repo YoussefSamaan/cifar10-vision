@@ -1,0 +1,4 @@
+epoch 1 training loss 1.9682539
+epoch 2 training loss 1.7221683
+epoch 3 training loss 1.8113568
+Test accuracy 0.3529

@@ -1,0 +1,2 @@
+mlp correct 4280 of 10000 parameters 197322
+cnn correct 5207 of 10000 parameters 25578
