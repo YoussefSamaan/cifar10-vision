@@ -23,6 +23,8 @@ Both PyTorch models trained on the first 10,000 [CIFAR-10](https://www.cs.toront
 
 ## Follow the gradients by hand
 
+![Training loss for the NumPy network across three epochs](results/chart.svg)
+
 [The NumPy MLP](scratch.py) implements the forward pass, stable log-softmax, backpropagation and mini-batch SGD. [The gradient test](tests/test_scratch.py) perturbs individual weights and compares the resulting loss changes to the analytical derivatives.
 
 The [NumPy run](results/scratch.txt) reached 35.29%. Training loss rose from 1.72 to 1.81 in epoch three. It used global scaling and SGD, so comparing it with the [PyTorch MLP](results/metrics.txt) changes several factors at once.
