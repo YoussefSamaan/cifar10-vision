@@ -1,6 +1,6 @@
 # CIFAR-10 image classification
 
-**The CNN recognized 927 more test images with about one eighth as many parameters.** Did every class benefit? I revisited our image classification project with a small, matched training run.
+**The CNN recognized 927 more test images with about one eighth as many parameters.** I trained a CNN and a fully connected network on the same 10,000 CIFAR-10 images and compared their predictions by class.
 
 [Original algorithms](research/implementation.md) · [Class report](research/writeup.pdf) · [NumPy implementation](scratch.py) · [Comparison code](vision.py)
 
@@ -64,6 +64,6 @@ python analyze.py cifar.tar.gz
 
 ## About this project
 
-This is a revisit of a project I worked on at McGill University in COMP 551 with Maxim Boucher and Allison Mazurek. I implemented Task 2, the activation-function comparison, and helped test and debug the models.
+I worked on this project in COMP 551 at McGill University with Maxim Boucher and Allison Mazurek. I implemented Task 2, the activation-function comparison, and helped test and debug the models.
 
-The [original class write-up](research/writeup.pdf) and [submitted notebooks](research/notebooks/) are preserved as submitted. The Python scripts, tests and new figures are a later revisit. The installation steps above apply to those scripts. The notebooks retain their original paths and environment assumptions.
+The [original class write-up](research/writeup.pdf) and [submitted notebooks](research/notebooks/) are preserved as submitted. I added the Python scripts, tests and figures after the course. The installation steps above apply to those scripts. The notebooks retain their original paths and environment assumptions.
